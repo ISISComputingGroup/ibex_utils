@@ -3,8 +3,17 @@ REM sets up temporary virtual environment for deployment and installs requiremen
 pushd "c:\Instrument\var\tmp"
 set UV_TEMP_VENV=C:\Instrument\Var\tmp\.deployscriptvenv
 set UV_PYTHON=3.13
-REM use the on-disk location as we'll be using a venv anyway so it won't dirty the install
-uv venv "%UV_TEMP_VENV%"
+uv venv "%UV_TEMP_VENV%" --clear
+if not "%errorlevel%" == "0" (
+    @echo ERROR: failed to create deploy venv - is uv installed? see above
+    popd
+    exit /b 1
+)
 call "%UV_TEMP_VENV%\scripts\activate"
 uv pip install -r "%~dp0\requirements.txt" --no-build
+if errorlevel 1 (
+    @echo ERROR: failed to install deploy script requirements
+    popd
+    exit /b 1
+)
 popd
