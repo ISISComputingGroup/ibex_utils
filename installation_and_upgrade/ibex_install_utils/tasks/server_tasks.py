@@ -678,24 +678,6 @@ class ServerTasks(BaseTasks):
                 prog_args=["checkout", "galil-old"],
             ).run()
 
-    @task("Set up log rotation")
-    def setup_log_rotation(self) -> None:
-        """Sets up instrument log rotation via windows scheduled task."""
-        python = r"c:\instrument\apps\python3\python.exe"
-        logrotate = r"c:\instrument\apps\epics\utils\logrotate.py"
-        task_cmd = (
-            f"cmd.exe /c start /min {python} {logrotate} "
-            r"> C:\Instrument\Var\logs\schtasks\logrotate.log 2>&1"
-        )
-
-        admin_commands = AdminCommandBuilder()
-        admin_commands.add_command(
-            r"schtasks",
-            rf'/create /sc DAILY /TN "IBEX\logrotate" /ST 02:00 /RU spudulike /F /TR "{task_cmd}"',
-            expected_return_val=0,
-        )
-        admin_commands.run_all()
-
     @task("Update journal parser")
     def update_journal_parser(self) -> None:
         """Update journal parser binaries."""
