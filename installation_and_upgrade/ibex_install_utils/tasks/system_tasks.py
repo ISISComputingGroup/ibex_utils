@@ -214,25 +214,21 @@ class SystemTasks(BaseTasks):
 
         if ram >= min_memory:
             print(
-                "Virtual memory ({:.1f}GB) is already at or above the recommended level"
-                " for this machine type "
-                "({:.1f}GB). Nothing to do in this step.".format(
-                    ram / GIGABYTE, min_memory / GIGABYTE
-                )
+                f"Virtual memory ({ram / GIGABYTE:.1f}GB) is already at or above the "
+                "recommended level for this machine type "
+                f"({min_memory / GIGABYTE:.1f}GB). Nothing to do in this step."
             )
         else:
             self.prompt.prompt_and_raise_if_not_yes(
-                "Current machine memory is {:.1f}GB, the recommended amount for"
-                " this machine is {:.1f}GB.\n\n"
+                f"Current machine memory is {ram / GIGABYTE:.1f}GB, the recommended amount for"
+                f" this machine is {min_memory / GIGABYTE:.1f}GB.\n\n"
                 "If appropriate, upgrade this machine's memory allowance by following"
                 " the instructions in "
                 "https://github.com/ISISComputingGroup/ibex_developers_manual/wiki/Increase-VM-memory.\n\n"
-                "Note, this will require a machine restart.".format(
-                    ram / GIGABYTE, min_memory / GIGABYTE
-                )
+                "Note, this will require a machine restart."
             )
 
-    @task("Check there is {:.1e}B free disk space".format(FREE_DISK_MIN))
+    @task(f"Check there is {FREE_DISK_MIN:.1e}B free disk space")
     def _check_disk_usage(self) -> None:
         """
         Checks the machine's free disk space meets minimum requirements.
@@ -241,9 +237,8 @@ class SystemTasks(BaseTasks):
 
         if disk_space.free < FREE_DISK_MIN:
             self.prompt.prompt_and_raise_if_not_yes(
-                "The machine requires at least {:.1f}GB of free disk space to run IBEX.".format(
-                    FREE_DISK_MIN / GIGABYTE
-                )
+                f"The machine requires at least {FREE_DISK_MIN / GIGABYTE:.1f}GB of free disk space"
+                " to run IBEX."
             )
 
     @task("Put IBEX autostart script into startup for current user")
@@ -324,8 +319,8 @@ class SystemTasks(BaseTasks):
                 log_file = admin_commands.run_all()
 
                 with open(log_file, "r") as logfile:
-                    for line in logfile.readlines():
-                        print("git update output: {}".format(line.rstrip()))
+                    for line in logfile:
+                        print(f"git update output: {line.rstrip()}")
             else:
                 print(
                     f"git installed as normal user detected in '{git_path}', attempting upgrade "
@@ -413,8 +408,8 @@ class SystemTasks(BaseTasks):
 
                 last_line = ""
                 with open(log_file, "r") as f:
-                    for line in f.readlines():
-                        print("vc_redist install output: {}".format(line.rstrip()))
+                    for line in f:
+                        print(f"vc_redist install output: {line.rstrip()}")
                         last_line = line
 
                 status = (
@@ -466,11 +461,6 @@ class SystemTasks(BaseTasks):
         )
         print(f"    Server source: {self._server_source_dir}")
         print(f"          version: {server_version}")
-        client_version = self._read_file(
-            os.path.join(self._client_source_dir, "Client", "VERSION.txt"), "UNKNOWN"
-        )
-        print(f"    Client source: {self._client_source_dir}")
-        print(f"          version: {client_version}")
         python_version = self._read_file(
             os.path.join(self._genie_python_3_source_dir, "VERSION.txt"), "UNKNOWN"
         )
