@@ -1,11 +1,11 @@
-REM Script to either update uv or install it
+REM uv is installed and kept up to date by ansible (ansible-playbooks: windows/instrument_deploy.yaml).
+REM This script no longer installs uv - it checks it is present and puts it on the PATH for this session.
 
-mkdir c:\Instrument\Apps\uv
-xcopy /Y /I \\isis.cclrc.ac.uk\inst$\Kits$\CompGroup\ICP\uv\uv-x86_64-pc-windows-msvc\uv.exe c:\Instrument\Apps\uv\
-xcopy /Y /I \\isis.cclrc.ac.uk\inst$\Kits$\CompGroup\ICP\uv\uv-x86_64-pc-windows-msvc\uvw.exe c:\Instrument\Apps\uv\
-xcopy /Y /I \\isis.cclrc.ac.uk\inst$\Kits$\CompGroup\ICP\uv\uv-x86_64-pc-windows-msvc\uvx.exe c:\Instrument\Apps\uv\
-set "Path=C:\Instrument\Apps\uv;%Path%"
-
-REM set the uv python executable installation directory permanently
-setx UV_PYTHON_INSTALL_DIR C:\Instrument\apps\uv\snakes\
-setx UV_CACHE_DIR C:\Instrument\Var\uvcache\
+if not exist "C:\Instrument\Apps\uv\uv.exe" (
+    @echo ERROR: uv not found at C:\Instrument\Apps\uv\uv.exe
+    @echo uv is now installed by ansible. Run the instrument_deploy.yaml playbook
+    @echo from the ansible-playbooks repository against this machine first, i.e.
+    @echo     ansible-playbook windows/instrument_deploy.yaml
+    @echo see https://isiscomputinggroup.github.io/ibex_developers_manual/deployment/deploy/ansible.html
+    exit /b 1
+)
