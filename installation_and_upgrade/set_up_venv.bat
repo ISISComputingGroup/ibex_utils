@@ -2,7 +2,7 @@ REM sets up temporary virtual environment for deployment and installs requiremen
 
 pushd "c:\Instrument\var\tmp"
 set UV_TEMP_VENV=C:\Instrument\Var\tmp\.deployscriptvenv
-set UV_PYTHON=3.13
+set UV_PYTHON=3.14
 uv venv "%UV_TEMP_VENV%" --clear
 if not "%errorlevel%" == "0" (
     @echo ERROR: failed to create deploy venv - is uv installed? see above
