@@ -23,7 +23,7 @@ class UpgradeInstrument:
         client_source_dir: str,
         genie_python3_dir: str,
         ibex_version: str,
-        file_utils: FileUtils = FileUtils(),
+        file_utils: FileUtils | None = None,
     ) -> None:
         """Initializer.
 
@@ -35,6 +35,8 @@ class UpgradeInstrument:
             ibex_version: version number of ibex that we are upgrading to
             file_utils : collection of file utilities
         """
+        if file_utils is None:
+            file_utils = FileUtils()
         self._client_tasks = ClientTasks(
             user_prompt,
             server_source_dir,
