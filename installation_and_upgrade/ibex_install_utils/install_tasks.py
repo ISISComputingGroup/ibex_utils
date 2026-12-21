@@ -123,7 +123,6 @@ class UpgradeInstrument:
         self._server_tasks.upgrade_instrument_configuration()
         self._server_tasks.install_wiring_tables()
         self._system_tasks.upgrade_notepad_pp()
-        self._server_tasks.setup_log_rotation()
         self._server_tasks.update_journal_parser()
 
     def remove_all_and_install_uktena_and_server(self) -> None:
@@ -180,7 +179,6 @@ class UpgradeInstrument:
         self._system_tasks.update_kafka_topics()
         self._system_tasks.put_autostart_script_in_startup_area()
         self._python_tasks.update_script_definitions()
-        self._server_tasks.setup_log_rotation()
         self._server_tasks.update_journal_parser()
 
     def run_update_icp(self) -> None:
@@ -235,7 +233,6 @@ class UpgradeInstrument:
         self._system_tasks.clear_or_reapply_hotfixes()
         self._python_tasks.update_script_definitions()
         self._python_tasks.remove_instrument_script_githooks()
-        self._server_tasks.setup_log_rotation()
         self._server_tasks.update_journal_parser()
         self._system_tasks.update_kafka_topics()
 
@@ -262,10 +259,6 @@ class UpgradeInstrument:
     def run_update_calibrations_repository(self) -> None:
         """update_calibrations_repository"""
         self._server_tasks.update_calibrations_repository()
-
-    def run_setup_log_rotation(self) -> None:
-        """setup_log_rotation"""
-        self._server_tasks.setup_log_rotation()
 
     def run_update_journal_parser(self) -> None:
         """update_journal_parser"""
@@ -326,10 +319,6 @@ UPGRADE_TYPES = {
     "update_calibrations_repository": (
         UpgradeInstrument.run_update_calibrations_repository,
         "update calibrations repository",
-    ),
-    "setup_log_rotation": (
-        UpgradeInstrument.run_setup_log_rotation,
-        "setup log rotation",
     ),
     "update_journal_parser": (
         UpgradeInstrument.run_update_journal_parser,
